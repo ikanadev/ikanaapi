@@ -6,7 +6,7 @@ import (
 
 	"github.com/golang-migrate/migrate/v4"
 	"github.com/ikanadev/ikanaapi/apps/boliviaencrisis"
-	"github.com/ikanadev/ikanaapi/apps/boliviaencrisis/econewscron"
+	// "github.com/ikanadev/ikanaapi/apps/boliviaencrisis/econewscron"
 	"github.com/ikanadev/ikanaapi/apps/common"
 	"github.com/ikanadev/ikanaapi/config"
 	"github.com/jmoiron/sqlx"
@@ -43,9 +43,9 @@ func main() {
 		return c.String(http.StatusOK, "Running...")
 	})
 
-	setupPriceCron(db)
-	newsCron := econewscron.NewEcoNewsCron(db, config)
-	newsCron.SetupCron()
+	// setupPriceCron(db)
+	// newsCron := econewscron.NewEcoNewsCron(db, config)
+	// newsCron.SetupCron()
 	panicIfErr(app.Start("0.0.0.0:" + config.Port))
 }
 
